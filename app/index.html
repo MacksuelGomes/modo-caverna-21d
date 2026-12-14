@@ -1,8 +1,111 @@
-<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Modo Caverna 21D — App</title><link rel='stylesheet' href='style.css'></head><body><main>
-<p>ASCENSÃO EMPREENDEDORA</p><h1>Modo <b>Caverna</b> 21D</h1><p id='streak'></p>
-<section class='card'><p id='dia'></p><h2 id='titulo'></h2><p id='missao'></p><p id='vitoria'></p><p><i id='frase'></i></p>
-<label>Tempo de tela hoje (ex.: 3h20)<input id='tempo' placeholder='3h20'></label><br>
-<label>Vitória do dia<input id='win' placeholder='O que você fez sem o celular?'></label><br>
-<button id='feito'>Missão feita ✓</button><p><a href='#' id='voltar' style='color:#c9a227'>← dia anterior</a> · <a href='#' id='reset' style='color:#c9a227'>reiniciar</a></p></section>
-<section class='card'><h3>Sua caverna</h3><div class='grid' id='grid'></div></section>
-<footer>© 2026 Ascensão Empreendedora</footer></main><script src='data.js'></script><script src='app.js'></script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modo Caverna 21D — App-guia</title>
+<meta name="description" content="App-guia do Modo Caverna 21D: diagnóstico de distração, missão do dia passo a passo, regras pessoais, substituições, plano de recaída, revisão e pós-21 dias.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="topo"><div class="wrap">
+<p class="marca">ASCENSÃO EMPREENDEDORA</p>
+<h1>Modo <span>Caverna</span> 21D</h1>
+<p class="sub">21 dias para retomar seu tempo. O app diz a missão de hoje — e o que fazer quando der vontade de rolar.</p>
+<div class="numeros">
+<div><strong id="stat-dia">1</strong><small>dia de 21</small></div>
+<div><strong id="stat-feitos">0</strong><small>missões feitas</small></div>
+<div><strong id="stat-tempo">—</strong><small>tempo de tela hoje</small></div>
+<div><strong id="stat-regras">0</strong><small>regras ativas</small></div>
+</div></div></header>
+<nav class="abas"><div class="wrap abas-in" role="tablist">
+<button data-aba="hoje" class="ativa">Hoje</button>
+<button data-aba="comece">Comece aqui</button>
+<button data-aba="dias">21 dias</button>
+<button data-aba="ferramentas">Ferramentas</button>
+<button data-aba="revisao">Revisão</button>
+</div></nav>
+<main class="wrap">
+<section class="painel" id="painel-hoje">
+<h2><span>01</span> Hoje: sua missão</h2>
+<div id="hoje-conteudo"></div>
+</section>
+<section class="painel" id="painel-comece" hidden>
+<h2><span>02</span> Comece aqui — diagnóstico de distração</h2>
+<p class="dica">Sem culpa, só medir. Informe seu tempo de tela atual, seus apps vilões e seus gatilhos. O app monta seu ponto de partida e sugere as primeiras regras.</p>
+<form id="form-diag">
+<div class="linha2">
+<label>Tempo de tela por dia (horas) <input name="horas" type="number" min="0" max="24" step="0.5" placeholder="Ex.: 5"></label>
+<label>Meta principal
+<select name="meta"><option value="">Escolha…</option><option>Dormir melhor</option><option>Ter foco no trabalho/estudo</option><option>Estar presente com a família</option><option>Recuperar tempo para mim</option><option>Reduzir ansiedade/comparação</option></select></label>
+</div>
+<label>3 apps que mais roubam você <input name="viloes" placeholder="Ex.: Instagram, TikTok, YouTube"></label>
+<div class="linha2">
+<label>Como está seu sono?
+<select name="sono"><option value="">Escolha…</option><option>Durmo rolando feed</option><option>Acordo e já pego o celular</option><option>Os dois</option><option>Sono ok, o problema é o dia</option></select></label>
+<label>Intensidade do plano
+<select name="nivel"><option>Leve — um passo por vez</option><option selected>Padrão — missão completa</option><option>Intenso — missão + desafio extra</option></select></label>
+</div>
+<h3 class="subtitulo">Seus gatilhos (marque os que pesam)</h3>
+<div id="diag-gatilhos" class="chips"></div>
+<button class="cta" type="submit">Salvar diagnóstico</button>
+</form>
+<div id="diag-resultado"></div>
+</section>
+<section class="painel" id="painel-dias" hidden>
+<h2><span>03</span> Os 21 dias</h2>
+<p class="dica">Semana 1 tira gatilhos. Semana 2 cria janelas e substituições. Semana 3 consolida e prepara a manutenção.</p>
+<div id="lista-dias"></div>
+</section>
+<section class="painel" id="painel-ferramentas" hidden>
+<h2><span>04</span> Ferramentas da caverna</h2>
+<h3 class="subtitulo">Minhas regras pessoais</h3>
+<p class="dica">Escolha as regras que vão valer para você. Comece com 3–5; no Dia 20 você fecha as 5 permanentes.</p>
+<div id="lista-regras"></div>
+<h3 class="subtitulo">Substituições de 5 minutos</h3>
+<p class="dica">Quando der vontade de rolar, faça uma destas antes. Toque para registrar que usou.</p>
+<div id="lista-subs" class="chips"></div>
+<form id="form-sub"><label>Adicionar minha substituição <input name="nome" placeholder="Ex.: tocar clarinete 5 min" required></label><button class="cta" type="submit">Adicionar</button></form>
+<h3 class="subtitulo">Timer de foco</h3>
+<div class="cronometro"><strong id="timer">50:00</strong>
+<button class="feita-btn" id="timer-25" type="button">25 min</button>
+<button class="feita-btn" id="timer-50" type="button">50 min</button>
+<button class="feita-btn" id="timer-start" type="button">Iniciar</button>
+<button class="feita-btn" id="timer-reset" type="button">Zerar</button></div>
+<p class="dica">Celular em outro cômodo durante o bloco. Pausa sem feed: água, janela, movimento.</p>
+<h3 class="subtitulo">Plano de recaída (sem culpa)</h3>
+<ol class="passos">
+<li><b>Pare e nomeie:</b> qual foi o gatilho? Hora, lugar, emoção.</li>
+<li><b>Não zere tudo:</b> recaída é dado, não derrota. Seu progresso continua.</li>
+<li><b>Crie 1 barreira</b> para esse gatilho ainda hoje.</li>
+<li><b>Retome na próxima missão</b> — não espere segunda-feira.</li>
+</ol>
+<form id="form-recaida">
+<div class="linha2"><label>Gatilho da recaída <input name="gatilho" placeholder="Ex.: estresse no trabalho" required></label>
+<label>Barreira que vou criar <input name="barreira" placeholder="Ex.: celular na gaveta às 15h" required></label></div>
+<button class="cta" type="submit">Registrar e seguir</button></form>
+<div id="lista-recaidas"></div>
+<h3 class="subtitulo">Configure seu celular</h3>
+<p class="dica"><b>Android:</b> Configurações → Bem-estar digital (tempo de tela + temporizadores) · Modo Foco/Sono (cinza + silêncio à noite) · Notificações só de pessoas/banco · Tela inicial só utilidades.</p>
+<p class="dica"><b>iPhone:</b> Ajustes → Tempo de Uso (limites + repouso) · Foco → Sono (silenciar apps) · Resumo de notificações · Redes fora da Tela de Início, só na Biblioteca.</p>
+</section>
+<section class="painel" id="painel-revisao" hidden>
+<h2><span>05</span> Revisão e pós-21 dias</h2>
+<div id="revisao-conteudo"></div>
+<h3 class="subtitulo">Revisão semanal guiada</h3>
+<form id="form-revisao">
+<label>O que mais funcionou nesta semana? <textarea name="funcionou" rows="2"></textarea></label>
+<label>Qual gatilho mais me pegou? <textarea name="gatilho" rows="2"></textarea></label>
+<label>Um ajuste para a próxima semana <textarea name="ajuste" rows="2"></textarea></label>
+<button class="cta" type="submit">Salvar revisão</button></form>
+<div id="lista-revisoes"></div>
+<h3 class="subtitulo">Depois dos 21 dias</h3>
+<p class="dica">Mantenha suas 5 regras, os limites nos apps vilões e a revisão semanal de 10 minutos. A cada novo ciclo de 21 dias, escolha um foco: sono, foco, presença ou tempo livre.</p>
+<div class="acoes">
+<button class="secundario" id="btn-exportar" type="button">Exportar meus dados (JSON)</button>
+<button class="perigo" id="btn-reset" type="button">Reiniciar os 21 dias</button>
+</div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Ascensão Empreendedora. Todos os direitos reservados.
+<p class="micro">Organização de hábitos, não tratamento médico ou psicológico. Se o uso do celular estiver afetando sua saúde, procure um profissional. Seus dados ficam só neste aparelho.</p></div></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>
